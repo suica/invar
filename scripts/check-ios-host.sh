@@ -289,6 +289,7 @@ if [ "$WITH_NATIVE_TESTS" = "1" ]; then
     && [ -x "$OUT_DIR/raw_premul_test" ] \
     && [ -x "$OUT_DIR/ios_ime_test" ] \
     && [ -x "$OUT_DIR/apple_render_sleep_test" ] \
+    && [ -x "$OUT_DIR/apple_render_atlas_test" ] \
     && [ -x "$OUT_DIR/apple_render_veil_test" ] \
     && [ -x "$OUT_DIR/apple_render_batch_test" ] \
     && [ -x "$OUT_DIR/apple_views_test" ] \
@@ -367,6 +368,9 @@ if [ "$WITH_NATIVE_TESTS" = "1" ]; then
       cc -Wall -Werror -O2 -fobjc-arc -Ipackages/host/compat -Ipackages/host/native packages/host/tests/apple_render_sleep_test.m \
         -framework Foundation -framework QuartzCore -framework Metal -framework CoreGraphics -framework ImageIO -lz \
         -o "$OUT_DIR/apple_render_sleep_test"
+      cc -Wall -Werror -O2 -fobjc-arc -Ipackages/host/compat -Ipackages/host/native packages/host/tests/apple_render_atlas_test.m \
+        -framework Foundation -framework QuartzCore -framework Metal -framework CoreGraphics -framework ImageIO -lz \
+        -o "$OUT_DIR/apple_render_atlas_test"
       cc -Wall -Werror -O2 -fobjc-arc -Ipackages/host/compat -Ipackages/host/native packages/host/tests/apple_render_veil_test.m \
         -framework Foundation -framework QuartzCore -framework Metal -framework CoreGraphics -framework ImageIO -lz \
         -o "$OUT_DIR/apple_render_veil_test"
@@ -375,6 +379,7 @@ if [ "$WITH_NATIVE_TESTS" = "1" ]; then
         -o "$OUT_DIR/apple_render_batch_test"
     fi
     "$OUT_DIR/apple_render_sleep_test"
+    "$OUT_DIR/apple_render_atlas_test"
     "$OUT_DIR/apple_render_veil_test"
     "$OUT_DIR/apple_render_batch_test"
   ) > "$TEST_LOG_DIR/apple-render-sleep.log" 2>&1 &
